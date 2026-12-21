@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>简历 · WhyZero</title>
+    <meta name="description" content="个人简历（PDF）。" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fg: #16181d;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --bg: #ffffff;
+        --card: #fafafa;
+        --brand: #2563eb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fg: #e8eaed;
+          --muted: #9aa0a6;
+          --line: #2a2c31;
+          --bg: #0e0f11;
+          --card: #17191c;
+          --brand: #6ba8ff;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) clamp(2.5rem, 5vw, 4rem);
+        background: var(--bg);
+        color: var(--fg);
+        font: 16px/1.7 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { width: min(1100px, 100%); margin: 0 auto; }
+
+      .breadcrumb { margin: 0 0 1.25rem; font-size: .875rem; color: var(--muted); }
+      .breadcrumb a { color: var(--muted); text-decoration: none; }
+      .breadcrumb a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+      header { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+      h1 {
+        font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+        line-height: 1.15;
+        letter-spacing: -.02em;
+        margin: 0 0 .5rem;
+      }
+      .lede { color: var(--muted); margin: 0; max-width: 60ch; }
+
+      /* PDF 容器：桌面给足高度，手机铺满可用宽度；高度用 vh 保证整页可读 */
+      .pdf {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--card);
+      }
+      .pdf object {
+        display: block;
+        width: 100%;
+        height: min(82vh, 1100px);
+        min-height: 420px;
+      }
+      .pdf .fallback { padding: 2rem 1.5rem; color: var(--muted); }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+        margin: 1rem 0 0;
+        font-size: .9375rem;
+      }
+      .actions a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 1rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+        background: var(--card);
+      }
+      .actions a:hover,
+      .actions a:focus-visible { border-color: var(--brand); }
+
+      @media (max-width: 480px) {
+        .pdf object { height: 70vh; min-height: 360px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="breadcrumb"><a href="/">WhyZero</a> / 简历</p>
+
+      <header>
+        <h1>简历</h1>
+        <p class="lede">
+          下面是我的简历（PDF）。浏览器支持时会直接内嵌显示；手机上若显示不出来，点下方链接打开或下载。
+        </p>
+      </header>
+
+      <section class="pdf" aria-label="简历 PDF 预览">
+        <object data="./resume.pdf" type="application/pdf">
+          <p class="fallback">
+            当前浏览器无法内嵌显示 PDF，<a href="./resume.pdf">点击打开或下载简历</a>。
+          </p>
+        </object>
+      </section>
+
+      <p class="actions">
+        <a href="./resume.pdf" download>下载 PDF</a>
+      </p>
+    </main>
+  </body>
+</html>
