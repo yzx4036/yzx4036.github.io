@@ -95,11 +95,14 @@
       <p class="breadcrumb"><a href="/">WhyZero</a> / 简历</p>
 
       <header>
-        <h1>简历</h1>
+        <h1>游戏客户端-叶振贤简历</h1>
         <p class="lede">
-          下面是我的简历（PDF）。浏览器支持时会直接内嵌显示；手机上若显示不出来，点下方链接打开或下载。
+          谢谢访问我的个人简历静态页，希望有沟通面试机会，请联系叶先生18502010890。我担任过游戏客户端主程、副主程，熟悉Unity、Cocos Creator、C#、Python、战斗技能框架、客户端框架、性能优化、热更，了解渲染；熟悉手游、小游戏、Steam从开发到上线的全链路，曾从零参与修仙Steam游戏并成功上线。同时在前公司探索并落地AI Agent工作流，覆盖代码生成、评审、任务拆解与Agent/插件/Skill开发，熟悉LangGraph Agent开发、OpenCode、Codex等工具；另有少量全栈开发经验。期待您的回复。；手机上若显示不出来，点下方链接打开或下载。
         </p>
       </header>
+      <p class="actions">
+        <a href="./resume.pdf" id="save-pdf" download>下载 PDF</a>
+      </p>
 
       <section class="pdf" aria-label="简历 PDF 预览">
         <object data="./resume.pdf" type="application/pdf">
@@ -108,10 +111,31 @@
           </p>
         </object>
       </section>
-
-      <p class="actions">
-        <a href="./resume.pdf" download>下载 PDF</a>
-      </p>
     </main>
+    <script>
+      // 「下载 PDF」优先弹系统另存为对话框（File System Access API，需 HTTPS + 用户点击）。
+      // 不支持的浏览器（Firefox / Safari）保留原 download 行为，不做降级破坏。
+      (function () {
+        var link = document.getElementById('save-pdf');
+        if (!link || typeof window.showSaveFilePicker !== 'function') return;
+        link.addEventListener('click', async function (event) {
+          event.preventDefault();
+          try {
+            var handle = await window.showSaveFilePicker({
+              suggestedName: '叶振贤-简历.pdf',
+              types: [{ description: 'PDF 文档', accept: { 'application/pdf': ['.pdf'] } }],
+            });
+            var response = await fetch(link.href);
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            var writable = await handle.createWritable();
+            await writable.write(await response.blob());
+            await writable.close();
+          } catch (error) {
+            if (error && error.name === 'AbortError') return; // 用户取消另存为
+            window.open(link.href, '_blank', 'noopener');
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
